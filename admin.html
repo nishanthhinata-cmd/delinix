@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin – DELINIX.ORG</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+/* Admin illaadha yaarukkum intha page render aagaadhu */
+if (localStorage.getItem("loggedInPhone") !== ADMIN_PHONE) {
+  document.documentElement.style.display = "none";
+  location.replace(localStorage.getItem("loggedInPhone") ? "index.html" : "login.html");
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="brandrow"><img class="logo" src="logo.png" alt="DELINIX" onerror="this.style.display='none'"><span class="name">Admin Panel</span></div>
+  <nav class="tabs" style="margin-left:auto">
+    <button data-atab="orders" class="on">📦 Orders <i id="newCount">0</i></button>
+    <button data-atab="products">🛍️ Products</button>
+    <button id="goShop">🏪 Shop</button>
+  </nav>
+</header>
+<main>
+  <section id="a-orders" class="tab on">
+    <h2>Orders <button id="refresh" class="ghost dark" style="font-size:.8rem">Refresh</button></h2>
+    <div id="ordersList"></div>
+  </section>
+  <section id="a-products" class="tab">
+    <h2>Add / edit product</h2>
+    <div class="panel wide">
+      <div class="row2">
+        <div><label for="fName">Name</label><input id="fName" placeholder="Tomato"></div>
+        <div><label for="fUnit">Unit</label><input id="fUnit" placeholder="1 kg"></div>
+        <div><label for="fPrice">Price (₹)</label><input id="fPrice" type="number" min="0" placeholder="40"></div>
+        
+      </div>
+      <label for="fImg">Product photo (customers-ku idhu thaan theriyum)</label>
+      <input id="fImg" type="file" accept="image/*">
+      <button id="aiBtn" type="button" class="ghost dark" style="margin-top:8px">✨ Make AI photo from name</button>
+      <img id="fPrev" alt="Preview" hidden style="width:90px;height:90px;object-fit:cover;border-radius:12px;margin-top:8px">
+      <button id="rmImg" class="link" hidden>Remove photo</button>
+      <label for="fCat">Category</label>
+      <select id="fCat" style="width:100%;padding:11px 14px;border:2px solid var(--soft);border-radius:14px;font:1rem inherit;font-family:inherit;background:#fff"></select>
+      <input id="fNewCat" placeholder="Type new category name" style="margin-top:8px" hidden>
+      <br><button id="saveP" class="primary">Save product</button> <button id="clearP" class="link">Clear</button>
+    </div>
+    <h3>All products <button id="aiAll" class="ghost dark" style="font-size:.8rem">✨ AI photos for all</button> <button id="seed" class="ghost dark" style="font-size:.8rem" hidden>Load default products</button></h3>
+    <div class="panel wide" id="plist"></div>
+  </section>
+</main>
+<input type="file" id="rowImg" accept="image/*" hidden>
+<div id="toast" role="status"></div>
+<script src="db.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

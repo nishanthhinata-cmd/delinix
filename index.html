@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DELINIX.ORG – Online Grocery</title>
+<link rel="stylesheet" href="style.css">
+<script>if(!localStorage.getItem("loggedInPhone"))location.replace("login.html");</script>
+</head>
+<body>
+<header>
+  <div class="brandrow">
+    <img class="logo" src="logo.png" alt="DELINIX – Groceries Made Easy" onerror="this.style.display='none';document.getElementById('nf').hidden=false">
+    <span class="name" id="nf" hidden>DELINIX<small>.ORG</small></span>
+  </div>
+  <input id="search" type="search" placeholder="Search groceries..." aria-label="Search groceries">
+  <nav class="tabs">
+    <button data-tab="menu" class="on">🛍️ Menu</button>
+    <button data-tab="member">⭐ Member</button>
+    <button data-tab="cart">🛒 Cart <i id="count">0</i></button>
+    <button data-tab="profile">👤 Profile</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-menu" class="tab on">
+    <div class="banner"><h2>Fresh groceries, fast delivery</h2><p>Delivery within 20 km of Vellakoil · charges from just ₹10</p></div>
+    <div id="categories"></div>
+    <div id="products"></div>
+  </section>
+
+  <section id="tab-member" class="tab">
+    <h2>Membership</h2>
+    <div id="memberBox"></div>
+  </section>
+
+  <section id="tab-cart" class="tab">
+    <h2>Your cart</h2>
+    <div class="panel">
+      <div id="locBox" class="loc"></div>
+      <div id="cartItems"></div>
+      <div class="bill" id="billRows"></div>
+      <button id="checkout" class="primary">Place order</button>
+    </div>
+  </section>
+
+  <section id="tab-profile" class="tab">
+    <h2>My profile</h2>
+    <div class="panel">
+      <label for="pPhone">Mobile number</label><input id="pPhone" readonly>
+      <label for="pName">Name</label><input id="pName" placeholder="Your name">
+      <label for="pAddr">Delivery address</label><textarea id="pAddr" rows="3" placeholder="House no, street, area, pincode"></textarea>
+      <br><button id="saveProfile" class="primary">Save profile</button>
+    </div>
+    <h3>My orders</h3>
+    <div id="orders"></div>
+    <button id="logout" class="out">Logout</button>
+  </section>
+</main>
+
+<footer>© 2026 DELINIX.ORG. All rights reserved.</footer>
+<div id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

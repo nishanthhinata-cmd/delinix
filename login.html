@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login – DELINIX.ORG</title>
+<link rel="stylesheet" href="style.css">
+<script>if(localStorage.getItem("loggedInPhone"))location.replace("index.html");</script>
+</head>
+<body>
+<div id="login">
+  <div class="login-box">
+    <img class="logo" src="logo.png" alt="DELINIX – Groceries Made Easy" onerror="this.style.display='none';document.getElementById('nf').hidden=false">
+    <div class="name" id="nf" hidden>DELINIX<small>.ORG</small></div>
+    <p class="sub">Fresh groceries at your doorstep</p>
+    <h2>Login with mobile number</h2>
+    <div id="step1">
+      <label for="phone">Mobile number</label>
+      <div class="phone-row"><span>+91</span><input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit number" autocomplete="tel-national"></div>
+      <button id="sendOtp" class="primary">Send OTP</button>
+    </div>
+    <div id="step2" hidden>
+      <label for="otp">Enter the OTP sent to <b id="shownPhone"></b></label>
+      <input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="one-time-code">
+      <button id="verifyOtp" class="primary">Verify and continue</button>
+      <button id="changeNo" class="link">Change number</button>
+    </div>
+    <p id="msg" class="msg" role="alert"></p>
+    <p class="fine">By continuing you agree to our Terms and Privacy Policy.</p>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="config.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
